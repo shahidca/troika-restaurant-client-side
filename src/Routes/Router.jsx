@@ -10,8 +10,6 @@ import OurShop from "../Pages/OurShop";
 import Contact from "../Pages/Contact";
 import Login from "../Pages/Login";
 import SignUp from "../Pages/SignUp";
-import PrivateRoutes from "./PrivateRoutes";
-import Private from "../Components/Private/Private";
 import DashBoard from "../Components/DashBoard";
 import Cart from "../Pages/Cart";
 

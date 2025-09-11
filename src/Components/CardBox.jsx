@@ -3,13 +3,14 @@ import { AuthContext } from "../Providers/AuthProvider";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
 import axios from "axios";
-import UseAxios from "../Hooks/UseAxios";
+import UseCart from "../Hooks/UseCart";
 
 const CardBox = ({ item }) => {
     // console.log(item)
     const { name, image, recipe, _id } = item;
     const { user } = useContext(AuthContext)
     const navigate = useNavigate();
+    const [, refetch] = UseCart()
     const handleAddToCart = (order) => {
         console.log(user.email, order)
         if (user && user.email) {
@@ -17,13 +18,13 @@ const CardBox = ({ item }) => {
                 carId: _id,
                 email: user.email,
                 name,
-                image,               
+                image,              
             }
             axios.post('http://localhost:5000/carts', menuId)
             .then((res) =>{
                 console.log(res.data)
                 if(res.data.insertedId){
-                                const Toast = Swal.mixin({
+                const Toast = Swal.mixin({
                 toast: true,
                 position: "top",
                 showConfirmButton: false,
@@ -38,6 +39,7 @@ const CardBox = ({ item }) => {
                 icon: "success",
                 title: (`${name} Successfully added`)
             }); 
+            refetch();
         }
             })
         } else {
